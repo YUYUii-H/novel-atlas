@@ -1,0 +1,60 @@
+{
+  "name": "novel-atlas",
+  "productName": "叙间",
+  "version": "0.2.0",
+  "private": true,
+  "description": "人物、关系与故事发生的地方",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/build-electron.mjs",
+    "start": "electron .",
+    "desktop": "npm run build && electron .",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:desktop": "tsx scripts/smoke-desktop.ts",
+    "package": "npm run build && electron-builder --win dir"
+  },
+  "dependencies": {
+    "@lingo-reader/mobi-parser": "^0.4.6",
+    "cytoscape": "^3.33.1",
+    "fast-xml-parser": "^5.11.1",
+    "fflate": "^0.8.3",
+    "htmlparser2": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.21.9",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "electron": "44.4.5",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.5",
+    "playwright": "^1.55.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "build": {
+    "appId": "local.xujian.atlas",
+    "productName": "叙间",
+    "directories": {
+      "output": "release-v0.2"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    }
+  }
+}
